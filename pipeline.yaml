@@ -1,0 +1,43 @@
+pipeline_name: "EV-Diagnostics-Service"
+version: "1.0"
+
+build:
+  steps:
+    - name: "Install dependencies"
+      fail_rate: 0.0
+    - name: "Compile source code"
+      fail_rate: 0.0
+    - name: "Run static code analysis (lint)"
+      fail_rate: 0.05
+    - name: "Generate build artifacts"
+      fail_rate: 0.0
+
+test:
+  cases:
+    - name: "Unit Test - OBD Parser"
+      description: "Validates OBD data parsing from sensor inputs"
+      fail_rate: 0.0
+    - name: "Unit Test - Throttle Voltage Mapping"
+      description: "Checks voltage-to-throttle conversion accuracy"
+      fail_rate: 0.0
+    - name: "Integration Test - Motor Controller API"
+      description: "Tests CW/CCW controller communication"
+      fail_rate: 0.05
+    - name: "Boundary Test - Max Current (40A)"
+      description: "Validates behaviour at ACS712 sensor limit"
+      fail_rate: 0.0
+    - name: "Regression Test - Efficiency Calculation"
+      description: "Ensures efficiency delta computation is correct"
+      fail_rate: 0.0
+
+deploy:
+  environment: "staging"
+  steps:
+    - name: "Package application"
+      fail_rate: 0.0
+    - name: "Push to staging server"
+      fail_rate: 0.02
+    - name: "Run smoke tests on staging"
+      fail_rate: 0.0
+    - name: "Update deployment log"
+      fail_rate: 0.0
